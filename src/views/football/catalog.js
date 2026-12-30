@@ -39,7 +39,7 @@ export const sections = {
 }
 
 export function emptyCatalog() {
-  return { competitions: [], seasons: [], teams: [], players: [] }
+  return { competitions: [], seasons: [], teams: [], players: [], formations: [] }
 }
 
 export function byId(items, id) {

@@ -50,6 +50,25 @@
             <b>{{ team(draft[side.key]) || side.title }} · {{ roster(side.key).length }} 人</b>
             <el-button type="text" :disabled="!draft[side.key] || !draft.matchDate" @click="copy(side.key)">沿用上场阵容</el-button>
           </div>
+          <div class="formation-choice">
+            <b>首发阵型</b>
+            <el-select
+              v-model="draft[side.formation].selectedCode"
+              :disabled="!draft[side.key]"
+              filterable
+              clearable
+              placeholder="自动排阵"
+              no-match-text="未找到阵型"
+            >
+              <el-option label="自动排阵" value="" />
+              <el-option-group v-for="group in formationGroups" :key="group.label" :label="group.label">
+                <el-option v-for="code in group.codes" :key="code" :value="code" :label="code" />
+              </el-option-group>
+            </el-select>
+          </div>
+          <p class="formation-hint">
+            {{ draft[side.formation].selectedCode ? '同排按名单顺序站位，可上移调整。' : '按首发位置推算，资料不足时用 4-4-2 示意。' }}
+          </p>
           <div class="heading">
             <el-select :value="null" filterable :disabled="!draft[side.key]" placeholder="搜索并添加球员" @change="add(side.key, $event)">
               <el-option
@@ -62,11 +81,12 @@
             </el-select>
             <el-button type="text" :disabled="!draft[side.key]" @click="create('players', side.key)">+ 新球员</el-button>
           </div>
-          <div v-for="entry in roster(side.key)" :key="entry.playerId" class="row">
+          <div v-for="(entry, index) in roster(side.key)" :key="entry.playerId" class="row">
             <span>{{ person(entry.playerId) }}</span>
             <el-switch v-model="entry.starter" :active-text="entry.starter ? '首发' : '替补'" />
             <el-input v-model="entry.shirtNumber" maxlength="3" placeholder="号码" />
             <el-input v-model.trim="entry.positionName" maxlength="32" placeholder="位置" />
+            <el-button type="text" icon="el-icon-top" :disabled="!index" title="上移一位" @click="moveUp(side.key, index)" />
             <el-button type="text" icon="el-icon-close" title="从本场移除" @click="draft.lineup.splice(draft.lineup.indexOf(entry), 1)" />
           </div>
         </section>
@@ -101,16 +121,28 @@ export default {
     catalog: { type: Object, required: true }
   },
   data() {
+    const draft = { homeTeamId: null, awayTeamId: null, ...JSON.parse(JSON.stringify(this.item)) }
+    for (const key of ['homeFormation', 'awayFormation']) {
+      draft[key] = { selectedCode: (draft[key] && draft[key].selectedCode) || '' }
+    }
     return {
       sides: [
-        { key: 'homeTeamId', title: '主队', score: 'homeScore', other: 'awayTeamId' },
-        { key: 'awayTeamId', title: '客队', score: 'awayScore', other: 'homeTeamId' }
+        { key: 'homeTeamId', title: '主队', score: 'homeScore', other: 'awayTeamId', formation: 'homeFormation' },
+        { key: 'awayTeamId', title: '客队', score: 'awayScore', other: 'homeTeamId', formation: 'awayFormation' }
       ],
-      draft: { homeTeamId: null, awayTeamId: null, ...JSON.parse(JSON.stringify(this.item)) },
+      draft,
       saving: false, quick: null
     }
   },
   computed: {
+    formationGroups() {
+      const groups = new Map()
+      for (const { category, code } of this.catalog.formations || []) {
+        if (!groups.has(category)) groups.set(category, [])
+        groups.get(category).push(code)
+      }
+      return Array.from(groups, ([label, codes]) => ({ label, codes }))
+    },
     defaultDate() {
       const year = byId(this.catalog.seasons, this.draft.seasonId).startYear
       return year ? new Date(year, 0, 1) : new Date()
@@ -132,6 +164,12 @@ export default {
     roster(key) {
       return this.draft.lineup.filter(e => e.teamId === this.draft[key])
     },
+    moveUp(key, index) {
+      if (index < 1) return
+      const list = this.roster(key)
+      list.splice(index - 1, 0, list.splice(index, 1)[0])
+      this.replace(key, list)
+    },
     create(kind, key) {
       this.quick = { kind, key }
     },
@@ -150,6 +188,7 @@ export default {
         } catch { return }
       }
       this.replace(key, [])
+      this.draft[this.sides.find(s => s.key === key).formation].selectedCode = ''
       this.draft[key] = id
     },
     add(key, id) {
@@ -211,6 +250,10 @@ export default {
 .editor .el-form-item { margin-bottom: 8px; }
 .squad { border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; }
 .heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
-.row { grid-template-columns: minmax(0, 1fr) 93px 60px 72px 20px; gap: 6px; align-items: center; font-size: 13px; margin: 8px 0; }
+.formation-choice { display: flex; align-items: center; gap: 16px; padding: 10px 12px; background: #eff6ff; border-radius: 6px; }
+.formation-choice b { white-space: nowrap; font-size: 13px; color: #294f75; }
+.formation-hint { margin: 6px 0 14px; font-size: 12px; color: #64748b; }
+.row { grid-template-columns: minmax(0, 1fr) 88px 56px 68px 18px 18px; gap: 5px; align-items: center; font-size: 13px; margin: 8px 0; }
+.row .el-button + .el-button { margin-left: 0; }
 @media(max-width: 915px) { .two, .basic { grid-template-columns: 1fr; } }
 </style>

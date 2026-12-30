@@ -50,7 +50,10 @@
           <h3>双方阵容</h3>
           <div class="lists">
             <section v-for="id in [current.homeTeamId, current.awayTeamId]" :key="id">
-              <div class="side">{{ team(id) }} · {{ lineup(id).length }} 人</div>
+              <div class="side">
+                {{ team(id) }} · {{ lineup(id).length }} 人
+                <span class="formation">{{ formationLabel(id) }}</span>
+              </div>
               <button v-for="entry in lineup(id)" :key="entry.playerId" class="person" @click="player = players[entry.playerId]">
                 <player-avatar :size="30" :player="players[entry.playerId]" />
                 <span>{{ entry.shirtNumber == null ? '' : entry.shirtNumber + ' ' }}{{ players[entry.playerId].name }}</span>
@@ -123,6 +126,12 @@ export default {
     },
     lineup(id) {
       return this.current.lineup.filter(r => r.teamId === id)
+    },
+    formationLabel(id) {
+      const layout = id === this.current.homeTeamId ? this.current.homeFormation : this.current.awayFormation
+      if (!layout) return ''
+      const suffix = { recorded: '', inferred: ' · 推算', default: ' · 示意' }
+      return layout.code + suffix[layout.source]
     },
     async load(page = 1, focusId) {
       const request = ++this.request
@@ -203,6 +212,8 @@ h3 { font-size: 16px; margin: 3px 0 12px; }
 .workspace { display: grid; grid-template-columns: minmax(305px, 32%) minmax(0, 1fr); gap: 18px; align-items: start; }
 .panel { background: #fff; border: 1px solid #e0e6ed; border-radius: 10px; overflow: hidden; }
 .filters { padding: 16px; }
+.side { display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.formation { color: #09654f; font-weight: 650; }
 .count, .side { background: #f3f6fa; font-size: 13px; font-weight: 600; padding: 10px 16px; }
 button.fixture, button.person { cursor: pointer; background: white; border: 0; width: 100%; text-align: left; color: inherit; border-bottom: 1px solid #edf1f6; }
 button.fixture { padding: 17px 14px; border-left: 4px solid transparent; }
