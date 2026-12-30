@@ -25,9 +25,14 @@ service.interceptors.response.use(
   },
   error => {
     const status = error.response && error.response.status
-    const message = status ? `接口请求失败（HTTP ${status}），请检查后端服务` : '无法连接后端，请检查服务和代理地址'
+    const result = error.response && error.response.data
+    const fallback = status ? `接口请求失败（HTTP ${status}），请检查后端服务` : '无法连接后端，请检查服务和代理地址'
+    const message = (result && result.msg) || fallback
     if (error.config && error.config.url.includes('/vue-element-admin/')) Message.error(message)
-    return Promise.reject(new Error(message))
+    // 保留 HTTP 状态，管理页面需要区分会话失效和权限不足。
+    const failure = new Error(message)
+    failure.status = status
+    return Promise.reject(failure)
   }
 )
 

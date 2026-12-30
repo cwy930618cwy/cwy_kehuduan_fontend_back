@@ -83,6 +83,20 @@ export const constantRoutes = [
       }
     ]
   },
+  // 登录资料没有角色字段。用户管理页以 /admin/user/page 的授权结果为准。
+  {
+    path: '/admin',
+    component: Layout,
+    redirect: '/admin/user',
+    children: [
+      {
+        path: 'user',
+        component: () => import('@/views/user-management/index'),
+        name: 'UserManagement',
+        meta: { title: '用户管理', icon: 'peoples', noCache: true }
+      }
+    ]
+  },
   {
     path: '/documentation',
     component: Layout,
