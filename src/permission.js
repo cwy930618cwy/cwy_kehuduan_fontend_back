@@ -11,8 +11,6 @@ router.beforeEach(async(to, from, next) => {
   NProgress.start()
   document.title = getPageTitle(to.meta.title)
 
-  if (to.path === '/auth-redirect') return next()
-
   const isLogin = to.path === '/login'
   const previous = store.getters.profile
   // 首次打开和站内切换页面都向服务器确认会话。刚登录或刚退出时已有结果。
