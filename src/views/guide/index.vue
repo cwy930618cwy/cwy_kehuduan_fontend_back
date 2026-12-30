@@ -1,12 +1,11 @@
 <template>
   <div class="app-container">
     <aside>
-      The guide page is useful for some people who entered the project for the first time. You can briefly introduce the
-      features of the project. Demo is based on
-      <a href="https://github.com/kamranahmedse/driver.js" target="_blank">driver.js.</a>
+      点击下方按钮，了解如何展开菜单、搜索页面和切换标签页。
+      <a href="https://github.com/kamranahmedse/driver.js" target="_blank">引导组件源码</a>
     </aside>
     <el-button icon="el-icon-question" type="primary" @click.prevent.stop="guide">
-      Show Guide
+      开始引导
     </el-button>
   </div>
 </template>
@@ -24,7 +23,12 @@ export default {
     }
   },
   mounted() {
-    this.driver = new Driver()
+    this.driver = new Driver({
+      doneBtnText: '完成',
+      closeBtnText: '关闭',
+      nextBtnText: '下一步',
+      prevBtnText: '上一步'
+    })
   },
   methods: {
     guide() {

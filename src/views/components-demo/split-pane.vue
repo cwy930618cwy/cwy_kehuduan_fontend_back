@@ -1,9 +1,9 @@
 <template>
   <div class="components-container">
-    <aside><strong>SplitPane</strong> If you've used
-      <a href="https://codepen.io/" target="_blank"> codepen</a>,
-      <a href="https://jsfiddle.net/" target="_blank"> jsfiddle </a>will not be unfamiliar.
-      <a href="https://github.com/PanJiaChen/vue-split-pane" target="_blank"> Github repository</a>
+    <aside>拖动分隔线可调整面板大小，效果类似
+      <a href="https://codepen.io/" target="_blank"> CodePen</a> 和
+      <a href="https://jsfiddle.net/" target="_blank"> JSFiddle</a>。
+      <a href="https://github.com/PanJiaChen/vue-split-pane" target="_blank"> 组件源码</a>
     </aside>
     <split-pane split="vertical" @resize="resize">
       <template slot="paneL">

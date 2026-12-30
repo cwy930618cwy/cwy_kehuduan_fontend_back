@@ -13,10 +13,10 @@
               <el-tab-pane label="账号信息" name="account">
                 <account :user="user" />
               </el-tab-pane>
-              <el-tab-pane label="Activity（演示）" name="activity" lazy>
+              <el-tab-pane label="动态（演示）" name="activity" lazy>
                 <activity />
               </el-tab-pane>
-              <el-tab-pane label="Timeline（演示）" name="timeline" lazy>
+              <el-tab-pane label="时间线（演示）" name="timeline" lazy>
                 <timeline />
               </el-tab-pane>
             </el-tabs>

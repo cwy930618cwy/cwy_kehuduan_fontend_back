@@ -6,11 +6,11 @@
     <el-row>
       <el-col :span="12">
         <h1 class="text-jumbo text-ginormous">
-          Oops!
+          无访问权限
         </h1>
         gif来源<a href="https://zh.airbnb.com/" target="_blank">airbnb</a> 页面
-        <h2>你没有权限去该页面</h2>
-        <h6>如有不满请联系你领导</h6>
+        <h2>当前账号无权访问此页面</h2>
+        <h6>如需访问，请联系管理员。</h6>
         <ul class="list-unstyled">
           <li>或者你可以去:</li>
           <li class="link-type">
@@ -25,7 +25,7 @@
         </ul>
       </el-col>
       <el-col :span="12">
-        <img :src="errGif" width="313" height="428" alt="Girl has dropped her ice cream.">
+        <img :src="errGif" width="313" height="428" alt="女孩的冰淇淋掉了。">
       </el-col>
     </el-row>
     <el-dialog :visible.sync="dialogVisible" title="随便看">

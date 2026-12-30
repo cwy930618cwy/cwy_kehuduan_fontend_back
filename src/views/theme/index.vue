@@ -3,33 +3,33 @@
     <el-card class="box-card">
       <div slot="header">
         <a class="link-type link-title" target="_blank" href="https://panjiachen.github.io/vue-element-admin-site/guide/advanced/theme.html">
-          Theme documentation
+          主题使用说明
         </a>
       </div>
       <div class="box-item">
-        <span class="field-label">Change Theme : </span>
+        <span class="field-label">切换主题 </span>
         <el-switch v-model="theme" />
         <aside style="margin-top:15px;">
-          Tips: It is different from the theme-pick on the navbar is two different skinning methods, each with different application scenarios. Refer to the documentation for details.
+          这里可以切换整套主题。只想更改主题色时，请打开右侧的界面设置。
         </aside>
       </div>
     </el-card>
 
     <div class="block">
       <el-button type="primary">
-        Primary
+        主要按钮
       </el-button>
       <el-button type="success">
-        Success
+        成功
       </el-button>
       <el-button type="info">
-        Info
+        信息
       </el-button>
       <el-button type="warning">
-        Warning
+        警告
       </el-button>
       <el-button type="danger">
-        Danger
+        危险操作
       </el-button>
     </div>
 
@@ -38,10 +38,10 @@
       <el-button type="primary" icon="el-icon-share" />
       <el-button type="primary" icon="el-icon-delete" />
       <el-button type="primary" icon="el-icon-search">
-        Search
+        搜索
       </el-button>
       <el-button type="primary">
-        Upload
+        上传
         <i class="el-icon-upload el-icon-right" />
       </el-button>
     </div>
@@ -55,13 +55,13 @@
     <div class="block">
       <el-radio-group v-model="radio">
         <el-radio :label="3">
-          Option A
+          选项一
         </el-radio>
         <el-radio :label="6">
-          Option B
+          选项二
         </el-radio>
         <el-radio :label="9">
-          Option C
+          选项三
         </el-radio>
       </el-radio-group>
     </div>
@@ -82,11 +82,11 @@ export default {
     return {
       theme: false,
       tags: [
-        { name: 'Tag One', type: '' },
-        { name: 'Tag Two', type: 'info' },
-        { name: 'Tag Three', type: 'success' },
-        { name: 'Tag Four', type: 'warning' },
-        { name: 'Tag Five', type: 'danger' }
+        { name: '标签一', type: '' },
+        { name: '标签二', type: 'info' },
+        { name: '标签三', type: 'success' },
+        { name: '标签四', type: 'warning' },
+        { name: '标签五', type: 'danger' }
       ],
       slideValue: 50,
       radio: 3

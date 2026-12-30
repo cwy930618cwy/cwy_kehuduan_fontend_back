@@ -20,22 +20,22 @@ export default {
   components: { ElDragSelect },
   data() {
     return {
-      value: ['Apple', 'Banana', 'Orange'],
+      value: ['苹果', '香蕉', '橙子'],
       options: [{
-        value: 'Apple',
-        label: 'Apple'
+        value: '苹果',
+        label: '苹果'
       }, {
-        value: 'Banana',
-        label: 'Banana'
+        value: '香蕉',
+        label: '香蕉'
       }, {
-        value: 'Orange',
-        label: 'Orange'
+        value: '橙子',
+        label: '橙子'
       }, {
-        value: 'Pear',
-        label: 'Pear'
+        value: '梨',
+        label: '梨'
       }, {
-        value: 'Strawberry',
-        label: 'Strawberry'
+        value: '草莓',
+        label: '草莓'
       }]
     }
   }

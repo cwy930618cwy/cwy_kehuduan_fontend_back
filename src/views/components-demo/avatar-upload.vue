@@ -1,14 +1,14 @@
 <template>
   <div class="components-container">
-    <aside>This is based on
-      <a class="link-type" href="//github.com/dai-siki/vue-image-crop-upload"> vue-image-crop-upload</a>.
-      Since I was using only the vue@1 version, and it is not compatible with mockjs at the moment, I modified it myself, and if you are going to use it, it is better to use official version.
+    <aside>本示例基于
+      <a class="link-type" href="//github.com/dai-siki/vue-image-crop-upload"> vue-image-crop-upload</a>。
+      示例针对模拟接口做过调整，实际使用时建议参考官方版本。
     </aside>
 
     <pan-thumb :image="image" />
 
     <el-button type="primary" icon="el-icon-upload" style="position: absolute;bottom: 15px;margin-left: 40px;" @click="imagecropperShow=true">
-      Change Avatar
+      更换头像
     </el-button>
 
     <image-cropper
@@ -17,7 +17,7 @@
       :width="300"
       :height="300"
       url="https://httpbin.org/post"
-      lang-type="en"
+      lang-type="zh"
       @close="close"
       @crop-upload-success="cropSuccess"
     />

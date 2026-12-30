@@ -28,7 +28,7 @@ export default {
       }
 
       this.$message({
-        message: 'Please do not upload files larger than 1m in size.',
+        message: '上传文件不能超过 1 MB。',
         type: 'warning'
       })
       return false

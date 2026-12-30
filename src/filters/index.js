@@ -66,3 +66,9 @@ export function toThousandFilter(num) {
 export function uppercaseFirst(string) {
   return string.charAt(0).toUpperCase() + string.slice(1)
 }
+
+const articleStatuses = { published: '已发布', draft: '草稿', deleted: '已删除' }
+
+export function articleStatus(status) {
+  return articleStatuses[status] || status
+}

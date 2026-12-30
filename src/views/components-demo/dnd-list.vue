@@ -1,10 +1,10 @@
 <template>
   <div class="components-container">
-    <aside>drag-list base on
+    <aside>拖拽列表使用
       <a href="https://github.com/SortableJS/Vue.Draggable" target="_blank">Vue.Draggable</a>
     </aside>
     <div class="editor-container">
-      <dnd-list :list1="list1" :list2="list2" list1-title="List" list2-title="Article pool" />
+      <dnd-list :list1="list1" :list2="list2" list1-title="已选文章" list2-title="待选文章" />
     </div>
   </div>
 </template>

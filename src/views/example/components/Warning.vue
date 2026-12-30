@@ -1,13 +1,10 @@
 <template>
   <aside>
-    Creating and editing pages cannot be cached by keep-alive because keep-alive include does not currently support
-    caching based on routes, so it is currently cached based on component name. If you want to achieve a similar caching
-    effect, you can use a browser caching scheme such as localStorage. Or do not use keep-alive include to cache all
-    pages directly. See details
+    标签页按组件名缓存，无法单独保存每篇文章的编辑状态。离开页面前请先保存内容。
     <a
-      href="https://panjiachen.github.io/vue-element-admin-site/guide/essentials/tags-view.html"
+      href="https://panjiachen.github.io/vue-element-admin-site/zh/guide/essentials/tags-view.html"
       target="_blank"
-    >Document</a>
+    >查看标签页说明</a>
   </aside>
 </template>
 
